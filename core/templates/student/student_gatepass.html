@@ -1,0 +1,205 @@
+
+{% load static %}
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gate Pass Generator | ESEC Hostel</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --accent-color: #e74c3c;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .gatepass-card {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .header-logo {
+      width: 60px;
+    }
+
+    .gatepass-title {
+      color: var(--secondary-color);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 80px;
+      color: rgba(0,0,0,0.05);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .info-value {
+      color: #555;
+    }
+
+    .signature-area {
+      margin-top: 30px;
+    }
+
+    .download-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+    }
+
+    .download-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .no-print {
+      margin-top: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+
+    .qr-code-placeholder {
+      height: 80px;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+  </style>
+
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="gatepass-card p-4 mb-2 position-relative" id="gatepass">
+          <div class="text-center mb-4">
+             <h4 class="gatepass-title">Hostel Gate Pass</h4>
+          </div>
+            <div class="col-md-8 position-relative">
+              <div class="row">
+                <div class="col-md-6">
+                  <p><span class="info-label"><i class="fas fa-user mr-2"></i>Name:</span> 
+                    <span class="info-value" id="studentName">{{ student.firstname }} {% if student.middlename %}{{ student.middlename }}{% endif %} {{ student.lastname }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-id-card mr-6"></i>Roll Number:</span> 
+                    <span class="info-value" id="regNo">{{ student.roll_number }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-building mr-6"></i>Department:</span> 
+                    <span class="info-value">{{ student.get_department_display }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-calendar-alt mr-2"></i>Year:</span> 
+                    <span class="info-value">{{ student.get_year_display }}</span></p>
+
+
+                <div class="col-md-6">
+                  <p><span class="info-label"><i class="fas fa-home mr-2"></i>Hostel/Room:</span> 
+                    <span class="info-value">{{ student.hostel_name }} / {{ student.room_number }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-phone mr-2"></i>Mobile:</span> 
+                    <span class="info-value" id="mobileNo">{{ student.mobile }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-envelope mr-2"></i>Email:</span> 
+                    <span class="info-value">{{ student.email }}</span></p>
+                  <p><span class="info-label"><i class="fas fa-calendar mr-2"></i>Issued On:</span> 
+                    <span class="info-value">{{ issue_date|date:"d M Y" }}</span></p>
+                </div>
+              </div>
+
+              {% if leave %}
+              <div class="gatepass-details p-4" style="background-color: #ffffff; border-radius: 12px; box-shadow: 0 0 12px rgba(0,0,0,0.08); max-width: 600px;">
+                <h6 class="mb-4 text-success">
+                  <i class="fas fa-id-badge me-2"></i>Gate Pass Details
+                </h6>
+                <div><strong><i class="fas fa-flag me-2"></i>Leave Type:</strong> {{ leave.leave_type|default:"-" }}</div>
+                <div><strong><i class="fas fa-calendar-day me-2"></i>From:</strong> {{ leave.from_date|date:"d M Y" }}</div>
+                <div><strong><i class="fas fa-calendar-day me-2"></i>To:</strong> {{ leave.to_date|date:"d M Y" }}</div>
+                <div><strong><i class="fas fa-comment-dots me-2"></i>Reason:</strong> {{ leave.leave_reason }}</div>
+                <div><strong><i class="fas fa-calendar-check me-2"></i>Issue Date:</strong> {{ issue_date|date:"d M Y" }}</div>
+                <div>
+            <div class="watermark">GATE PASS</div>
+
+                  <strong><i class="fas fa-check-circle me-2"></i>Status:</strong>
+                  {% if leave.status == 'accepted' %}
+                    <span class="badge bg-success">Accepted</span>
+                  {% elif leave.status == 'rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% else %}
+              <div class="alert alert-warning mt-4">
+                {{ message|default:"No leave data found." }}
+              </div>
+              {% endif %}
+
+
+              <div class="mt-3 text-center">
+                <p class="text-muted small"><i class="fas fa-info-circle mr-1"></i> This gate pass must be presented when leaving and returning to the hostel premises.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center no-print">
+          <button class="btn download-btn" onclick="generatePDF()">
+            <i class="fas fa-download mr-2"></i> Download Gate Pass
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate PDF script -->
+  <script>
+    function generatePDF() {
+      const element = document.getElementById('gatepass');
+      const buttons = document.querySelectorAll('.no-print');
+
+      // Hide download and print buttons
+      buttons.forEach(btn => btn.style.display = 'none');
+
+      const regNo = document.getElementById('regNo')?.textContent?.trim() || 'student';
+
+      const opt = {
+        margin:       0.2,
+        filename:     `ESEC_GatePass_${regNo}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        buttons.forEach(btn => btn.style.display = 'inline-block');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends "layouts/base-fullscreen.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Login{% endblock %}
+{% block body_class %}login-page{% endblock %}
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/adminlte.min.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-box">
+  <div class="login-logo">
+    <a href="#"><b>Hostel</b>&nbsp;Management</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">
+        {% if msg %}
+          <span class="text-danger">{{ msg }}</span>
+        {% else %}
+          Sign in to start your session
+        {% endif %}
+      </p>
+
+      <form method="post" action="">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="input-group mb-3">
+          {{ form.username|add_class:"form-control" }}
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-user"></span></div>
+          </div>
+        </div>
+        {% if form.username.errors %}
+          <div class="text-danger mb-2">{{ form.username.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Password -->
+        <div class="input-group mb-3">
+          {{ form.password|add_class:"form-control" }}
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-lock"></span></div>
+          </div>
+        </div>
+        {% if form.password.errors %}
+          <div class="text-danger mb-2">{{ form.password.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Remember Me -->
+        <div class="row">
+          <div class="col-8">
+            <div class="icheck-primary">
+              <input type="checkbox" id="remember" name="remember">
+              <label for="remember">Remember Me</label>
+            </div>
+          </div>
+          <div class="col-4">
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="mb-1 mt-3">
+        <a href="#">I forgot my password</a>
+      </p>
+      <p class="mb-0">
+        Don't have an account? <a href="{% url 'register' %}" class="text-center">Register</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-danger mt-3 mx-3">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
+
+{% block javascripts %}
+  <script src="{% static 'assets/plugins/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'assets/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+{% endblock %}

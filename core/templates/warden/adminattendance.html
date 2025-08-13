@@ -1,0 +1,97 @@
+
+{% load static %}
+
+{% load form_tags %}  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance Management | Admin</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container {
+      margin-top: 40px;
+    }
+    .table th, .table td {
+      vertical-align: middle !important;
+    }
+    .form-inline .form-group {
+      margin-right: 20px;
+    }
+    .header {
+      background-color: #343a40;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h3>Take Attendance</h3>
+    <p>Date and Year-wise Attendance Management</p>
+  </div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-inline mb-4">
+      <div class="form-group">
+        <label for="attendance_date" class="mr-2 font-weight-bold">Date:</label>
+        <input type="date" id="attendance_date" name="attendance_date" class="form-control" required
+               value="{{ selected_date|date:'Y-m-d' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="year" class="ml-4 mr-2 font-weight-bold">Year:</label>
+        <select name="year" id="year" class="form-control" required>
+          <option value="">Select Year</option>
+          <option value="1" {% if selected_year == '1' %}selected{% endif %}>1st Year</option>
+          <option value="2" {% if selected_year == '2' %}selected{% endif %}>2nd Year</option>
+          <option value="3" {% if selected_year == '3' %}selected{% endif %}>3rd Year</option>
+          <option value="4" {% if selected_year == '4' %}selected{% endif %}>4th Year</option>
+        </select>
+      </div>
+
+      <button type="submit" name="filter" value="1" class="btn btn-primary ml-4">Load Students</button>
+    </div>
+
+    {% if students %}
+    <table class="table table-bordered table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr>
+          <td>{{ student.roll_number }}</td>
+          <td>{{ student.firstname }} {{ student.lastname }}</td>
+          <td>
+            <select name="attendance_{{ student.id }}" class="form-control">
+              <option value="present" {% if attendance_data.student_status|dict_get:student.id == 'present' %}selected{% endif %}>Present</option>
+              <option value="absent" {% if attendance_data.student_status|dict_get:student.id == 'absent' %}selected{% endif %}>Absent</option>
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" name="save" value="1" class="btn btn-success">Save Attendance</button>
+    {% elif selected_year and selected_date %}
+    <div class="alert alert-warning">No students found for the selected year.</div>
+    {% endif %}
+  </form>
+</div>
+</body>
+</html>

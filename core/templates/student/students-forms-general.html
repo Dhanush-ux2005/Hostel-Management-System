@@ -1,0 +1,250 @@
+{% load static %}
+
+{% block content %}
+
+<div class="content-wrapper pt-4"> <section class="content"> <div class="container-fluid"> <div class="card card-primary shadow-sm"> <div class="card-header"> <h3 class="card-title">Student Detail Form</h3> </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="card-body">
+        <div class="form-card">
+
+          <h5>Checkboxes</h5>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-check">
+                {{ form.checkbox_1 }}
+                <label class="form-check-label" for="{{ form.checkbox_1.id_for_label }}">Checkbox 1</label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check">
+                {{ form.checkbox_2 }}
+                <label class="form-check-label" for="{{ form.checkbox_2.id_for_label }}">Checkbox 2</label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check disabled">
+                <input type="checkbox" class="form-check-input" disabled>
+                <label class="form-check-label">Checkbox disabled</label>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="mt-4">Radio Options</h5>
+          <div class="form-group">
+            {{ form.radio_choice }}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="{{ form.select_choice.id_for_label }}">Select One</label>
+                {{ form.select_choice }}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="{{ form.select_multiple.id_for_label }}">Select Multiple</label>
+                {{ form.select_multiple }}
+              </div>
+            </div>
+          </div>
+
+          <h5 class="mt-4">Toggle Switches</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="custom-control custom-switch">
+                {{ form.switch_1 }}
+                <label class="custom-control-label" for="{{ form.switch_1.id_for_label }}">Switch 1</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="custom-control custom-switch">
+                {{ form.switch_2 }}
+                <label class="custom-control-label" for="{{ form.switch_2.id_for_label }}">Switch 2</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="{{ form.range_1.id_for_label }}">Range Input</label>
+            {{ form.range_1 }}
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="{{ form.file_upload.id_for_label }}">Upload File</label>
+            <div class="custom-file">
+              {{ form.file_upload }}
+              <label class="custom-file-label" for="{{ form.file_upload.id_for_label }}">Choose file</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-footer text-right">
+        <button type="submit" class="btn btn-primary px-4">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+</section> </div>
+
+<style>
+  /* Layout & Card Styling */
+.content-wrapper {
+background-color: #f4f6f9;
+padding: 2rem 1rem;
+}
+
+.card-primary {
+border-top: 4px solid #007bff;
+border-radius: 0.5rem;
+box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.05);
+background-color: #fff;
+}
+
+.card-header {
+background-color: #fff;
+border-bottom: 1px solid #dee2e6;
+padding: 1rem 1.25rem;
+}
+
+.card-title {
+font-weight: 700;
+font-size: 1.5rem;
+color: #007bff;
+margin: 0;
+}
+
+.card-footer {
+background-color: #fff;
+border-top: 1px solid #dee2e6;
+padding: 1rem;
+}
+
+/* Form Section Styling */
+.form-card {
+padding: 1.5rem;
+border: 1px solid #e3e6f0;
+border-radius: 0.75rem;
+background-color: #ffffff;
+margin-bottom: 2rem;
+}
+
+.form-card h5 {
+font-size: 1.2rem;
+font-weight: 600;
+color: #343a40;
+margin-bottom: 1rem;
+border-left: 4px solid #007bff;
+padding-left: 0.5rem;
+}
+
+/* Input Label Styling */
+.form-group label,
+.form-check-label,
+.custom-control-label {
+font-weight: 500;
+color: #495057;
+font-size: 1rem;
+display: inline-block;
+margin-bottom: 0.25rem;
+}
+
+/* Checkbox and Radio Buttons */
+.form-check {
+margin-bottom: 0.75rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+margin-right: 0.5rem;
+cursor: pointer;
+}
+
+/* Select Boxes */
+select.form-control {
+height: auto;
+font-size: 0.95rem;
+border-radius: 0.35rem;
+}
+
+/* Custom Switches */
+.custom-control-label::before,
+.custom-control-label::after {
+top: 0.25rem;
+width: 2rem;
+height: 1rem;
+border-radius: 1rem;
+}
+
+.custom-control-label::after {
+width: 1rem;
+height: 1rem;
+top: 0.25rem;
+left: 0.25rem;
+border-radius: 50%;
+transition: transform 0.15s ease-in-out;
+}
+
+.custom-control-input:checked ~ .custom-control-label::after {
+transform: translateX(1rem);
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+background-color: #28a745;
+}
+
+/* Range Input */
+input[type=range] {
+width: 100%;
+height: 1.5rem;
+cursor: pointer;
+}
+
+/* File Input */
+.custom-file-input {
+cursor: pointer;
+}
+
+.custom-file-label {
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+cursor: pointer;
+border: 1px solid #ced4da;
+padding: 0.375rem 0.75rem;
+border-radius: 0.35rem;
+background-color: #fff;
+font-size: 0.95rem;
+}
+
+/* Submit Button */
+.btn-primary {
+background-color: #007bff;
+border-color: #007bff;
+font-weight: 600;
+font-size: 1.05rem;
+padding: 0.5rem 1.5rem;
+border-radius: 0.4rem;
+transition: background-color 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+background-color: #0056b3;
+border-color: #004085;
+}
+
+/* Responsive Padding */
+@media (max-width: 576px) {
+.form-card {
+padding: 1rem;
+}
+}
+</style>
+{% endblock %}
+{% block extra_js %}
+
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script> <script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script> <script src="{% static 'dist/js/adminlte.min.js' %}"></script> <script> $('.custom-file-input').on('change', function () { var fileName = $(this).val().split('\\').pop(); $(this).next('.custom-file-label').addClass("selected").html(fileName); }); </script> <link rel="stylesheet" href="{% static 'css/student-form.css' %}"> {% endblock %}

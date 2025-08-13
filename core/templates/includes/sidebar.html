@@ -1,0 +1,182 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/mine.css' %}">
+
+<!-- Main Sidebar Container -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <!-- Brand Logo -->
+  <a href="{% url 'core:student_index' %}" class="brand-link">
+    <img src="{% static 'assets/img/avatar.png' %}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+    <span class="brand-text font-weight-light">Hostel Management</span>
+  </a>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Sidebar user panel (optional) -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+      <div class="image">
+        <img src="{% static 'assets/img/avatar.png' %}" class="img-circle elevation-2" alt="User Image">
+      </div>
+      <div class="info">
+        {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="d-block">
+            {{ user.username }} - {{ user.usertype|default:"User" }} - Logout
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="d-block">Login</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- SidebarSearch Form -->
+    <div class="form-inline">
+      <div class="input-group" data-widget="sidebar-search">
+        <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+        <div class="input-group-append">
+          <button class="btn btn-sidebar">
+            <i class="fas fa-search fa-fw"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+        <!-- Dashboard -->
+        <li class="nav-item has-treeview {% if 'student_index' in segment %}menu-open{% endif %}">
+          <a href="{% url 'core:student_index' %}" class="nav-link {% if 'student_index' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>
+              Dashboard
+              <span class="right badge badge-info">DB</span>
+            </p>
+          </a>
+        </li>
+
+        <!-- Leave Request -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_leave_request' %}" class="nav-link {% if 'student_leave_request' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-file-alt"></i>
+            <p>
+              Leave Request
+              <span class="right badge badge-success">LR</span>
+            </p>
+          </a>
+        </li>
+
+        <!-- Generate Leave Pass (uses username as param, so maybe link to current user) -->
+        <li class="nav-item">
+          {% if user.is_authenticated %}
+          <a href="{% url 'core:student_gatepass' user.username %}" class="nav-link {% if 'student_gatepass' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-id-card"></i>
+            <p>
+              Generate Leave Pass
+              <span class="right badge badge-info">GP</span>
+            </p>
+          </a>
+          {% endif %}
+        </li>
+
+        <!-- Request Info -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_request_info' %}" class="nav-link {% if 'student_request_info' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-info-circle"></i>
+            <p>
+              Request Info
+              <span class="right badge badge-success">RI</span>
+            </p>
+          </a>
+        </li>
+
+        <!-- Hostel Details -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_hostel_details' %}" class="nav-link {% if 'student_hostel_details' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-home"></i>
+            <p>
+              Hostel Details
+            </p>
+          </a>
+        </li>
+
+        <!-- Forms General -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_forms_general' %}" class="nav-link {% if 'student_forms_general' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-edit"></i>
+            <p>
+              Forms General
+            </p>
+          </a>
+        </li>
+
+        <!-- Forms Info -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_forms_info' %}" class="nav-link {% if 'student_forms_info' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-file-alt"></i>
+            <p>
+              Forms Info
+            </p>
+          </a>
+        </li>
+
+        <!-- Profile Submit -->
+        <li class="nav-item">
+          <a href="{% url 'core:profileformsubmit' %}" class="nav-link {% if 'profileformsubmit' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-user"></i>
+            <p>
+              Submit Profile
+            </p>
+          </a>
+        </li>
+
+        <!-- Admin (Warden) routes -->
+        <li class="nav-header">Warden Menu</li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_index_main' %}" class="nav-link {% if 'admin_index_main' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>Admin Dashboard</p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_attendance' %}" class="nav-link {% if 'admin_attendance' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-calendar-check"></i>
+            <p>Attendance</p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_request_history' %}" class="nav-link {% if 'admin_request_history' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-history"></i>
+            <p>Request History</p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_request_queue' %}" class="nav-link {% if 'admin_request_queue' in segment %}active{% endif %}">
+            <i class="nav-icon fas fa-tasks"></i>
+            <p>Request Queue</p>
+          </a>
+        </li>
+
+        <!-- Login/Logout -->
+        <li class="nav-item">
+          {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="nav-link">
+            <i class="nav-icon fas fa-sign-out-alt"></i>
+            <p>Logout</p>
+          </a>
+          {% else %}
+          <a href="{% url 'login' %}" class="nav-link">
+            <i class="nav-icon fas fa-sign-in-alt"></i>
+            <p>Login</p>
+          </a>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+  </div>
+  <!-- /.sidebar -->
+</aside>

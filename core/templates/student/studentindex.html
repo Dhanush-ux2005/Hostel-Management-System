@@ -1,0 +1,81 @@
+{% extends 'layouts/studentbase.html' %}
+
+{% load static %}
+
+{% block body_class %}sidebar-mini layout-fixed{% endblock body_class %}
+{% block stylesheets %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/adminlte.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/mine.css' %}">
+{% endblock %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+  <section class="content pt-3">
+    <div class="container-fluid">
+      
+      <!-- Welcome Card -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card card-primary card-outline shadow">
+            <div class="card-body text-center">
+              <h2 class="mb-3">👋 Welcome, {{ request.user.first_name }}!</h2>
+              <p class="lead">You are successfully logged in to your student dashboard.</p>
+              <p class="text-muted">Here you can find all your academic, hostel, and profile details.</p>
+              <a href="{% url 'core:student_forms_info' %}" class="btn btn-outline-primary btn-lg mt-3">
+                <i class="fas fa-user-circle"></i> View Your Profile Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats or Cards (Optional Section) -->
+      <div class="row">
+        <div class="col-lg-4 col-6">
+          <div class="small-box bg-info">
+            <div class="inner">
+              <h3>{{ request.user.username }}</h3>
+              <p>Username</p>
+            </div>
+            <div class="icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <a href="{% url 'core:student_forms_info' %}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-6">
+          <div class="small-box bg-success">
+            <div class="inner">
+              <h3>Gate Pass</h3>
+              <p>Accepted/Rejected</p>
+            </div>
+            <div class="icon">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <a href="{% url 'core:student_gatepass' request.user.username %}"  class="small-box-footer">Check Details <i class="fas fa-arrow-circle-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-6">
+          <div class="small-box bg-warning">
+            <div class="inner">
+              <h3>Hostel</h3>
+              <p>Room Info</p>
+            </div>
+            <div class="icon">
+              <i class="fas fa-hotel"></i>
+            </div>
+            <a href="{% url 'core:student_hostel_details' %}" class="small-box-footer">Explore Now <i class="fas fa-arrow-circle-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+{% endblock %}

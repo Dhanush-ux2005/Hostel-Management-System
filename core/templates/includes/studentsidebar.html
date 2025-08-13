@@ -1,0 +1,107 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/mine.css' %}">
+
+<!-- Main Sidebar Container -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <!-- Brand Logo -->
+  <a href="{% url 'student_index' %}" class="brand-link">
+    <span class="brand-text font-weight-light">Hostel Management</span>
+  </a>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- User panel -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+      <div class="info">
+        <a href="{% url 'logout' %}" class="d-block">
+          {{ user.username }} - {{ user.usertype }} - Logout
+        </a>
+      </div>
+    </div>
+
+    <!-- SidebarSearch Form -->
+    <div class="form-inline">
+      <div class="input-group" data-widget="sidebar-search">
+        <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+        <div class="input-group-append">
+          <button class="btn btn-sidebar">
+            <i class="fas fa-search fa-fw"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+        <!-- Dashboard -->
+        <li class="nav-item">
+          <a href="{% url 'student_index' %}" class="nav-link {% if request.path == '/student/home/' %} active {% endif %}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>Dashboard <span class="right badge badge-info">DB</span></p>
+          </a>
+        </li>
+
+        <!-- Leave Request -->
+        <li class="nav-item">
+<!-- Corrected template link -->
+<a href="{% url 'student:student_leave_request' %}" class="nav-link {% if request.path == 'leave-request/' %} active {% endif %}">
+  <i class="nav-icon fas fa-calendar-alt"></i>
+  <p>Leave Request</p>
+</a>
+
+
+        </li>
+
+        <!-- Gate Pass -->
+        <li class="nav-item">
+<a href="{% url 'core:student_gatepass' request.user.username %}" class="nav-link">
+ <i class="nav-icon fas fa-door-open"></i>
+  <p>Gate Pass</p>
+</a>
+
+        </li>
+
+   
+        <!-- Forms Info -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_forms_info' %}" class="nav-link {% if request.path == '/student/forms-info/' %} active {% endif %}">
+            <i class="nav-icon fas fa-info-circle"></i>
+            <p>Forms Info <span class="right badge badge-success">FI</span></p>
+          </a>
+        </li>
+
+        <!-- Hostel Details -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_hostel_details' %}" class="nav-link {% if request.path == '/student/hostel-details/' %} active {% endif %}">
+            <i class="nav-icon fas fa-building"></i>
+            <p>Hostel Details <span class="right badge badge-success">HD</span></p>
+          </a>
+        </li>
+
+        <!-- Request Info -->
+        <li class="nav-item">
+          <a href="{% url 'core:student_request_info' %}" class="nav-link {% if request.path == '/student/request-info/' %} active {% endif %}">
+            <i class="nav-icon fas fa-question-circle"></i>
+            <p>Request Info <span class="right badge badge-success">RI</span></p>
+          </a>
+        </li>
+<li class="nav-item">
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="nav-link btn btn-link" style="color: white; text-align: left;">
+      <i class="nav-icon fas fa-sign-out-alt"></i>
+      Logout
+    </button>
+  </form>
+</li>
+
+
+      </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+  </div>
+  <!-- /.sidebar -->
+</aside>

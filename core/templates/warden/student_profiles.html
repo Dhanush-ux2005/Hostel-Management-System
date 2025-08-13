@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profiles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    td input { width: 100%; }
+  </style>
+</head>
+<body>
+<form method="POST" action="{% url 'core:student_profiles' %}">
+  {% csrf_token %}
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Roll Number</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Year</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <!-- Hidden input for roll_number -->
+        <td>
+          {{ student.roll_number }}
+          <input type="hidden" name="roll_number_{{ student.roll_number }}" value="{{ student.roll_number }}">
+        </td>
+
+        <td>
+          <input type="text" name="firstname_{{ student.roll_number }}" value="{{ student.firstname }}" readonly class="form-control-plaintext">
+        </td>
+
+        <td>
+          <input type="text" name="lastname_{{ student.roll_number }}" value="{{ student.lastname }}" readonly class="form-control-plaintext">
+        </td>
+
+        <td>
+          <select name="year_{{ student.roll_number }}" disabled class="form-select form-control-plaintext">
+            {% for key, val in student.YEAR_CHOICES %}
+              <option value="{{ key }}" {% if student.year == key %}selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+          </select>
+        </td>
+
+        <td>
+          <select name="department_{{ student.roll_number }}" disabled class="form-select form-control-plaintext">
+            {% for key, val in student.DEPARTMENT_CHOICES %}
+              <option value="{{ key }}" {% if student.department == key %}selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+          </select>
+        </td>
+
+        <td>
+          <input type="email" name="email_{{ student.roll_number }}" value="{{ student.email }}" readonly class="form-control-plaintext">
+        </td>
+
+        <td>
+          <input type="text" name="mobile_{{ student.roll_number }}" value="{{ student.mobile }}" readonly class="form-control-plaintext">
+        </td>
+
+        <td>
+          <button type="button" class="btn btn-primary edit-btn">Edit</button>
+          <button type="submit" name="save" value="{{ student.roll_number }}" class="btn btn-success save-btn d-none">Save</button>
+          <button type="button" class="btn btn-secondary cancel-btn d-none">Cancel</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>
+
+<script>
+document.querySelectorAll('.edit-btn').forEach(button => {
+  button.addEventListener('click', function() {
+    const row = this.closest('tr');
+    row.querySelectorAll('input, select').forEach(input => {
+      input.readOnly = false;
+      input.disabled = false;
+      input.classList.remove('form-control-plaintext');
+      input.classList.add('form-control');
+    });
+    row.querySelector('.edit-btn').classList.add('d-none');
+    row.querySelector('.save-btn').classList.remove('d-none');
+    row.querySelector('.cancel-btn').classList.remove('d-none');
+  });
+});
+
+document.querySelectorAll('.cancel-btn').forEach(button => {
+  button.addEventListener('click', function() {
+    const row = this.closest('tr');
+    // reset inputs to readonly and disable selects
+    row.querySelectorAll('input, select').forEach(input => {
+      input.readOnly = true;
+      input.disabled = true;
+      input.classList.remove('form-control');
+      input.classList.add('form-control-plaintext');
+      // optionally reset values to original if you store them somewhere (advanced)
+      // or just reload page to discard changes
+    });
+    row.querySelector('.edit-btn').classList.remove('d-none');
+    row.querySelector('.save-btn').classList.add('d-none');
+    row.querySelector('.cancel-btn').classList.add('d-none');
+  });
+});
+</script>
+
+</body>
+</html>

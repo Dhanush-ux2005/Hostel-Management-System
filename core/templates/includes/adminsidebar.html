@@ -1,0 +1,85 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/mine.css' %}">
+
+<!-- Main Sidebar Container -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+
+  <!-- Brand Logo -->
+  <a href="{% url 'core:admin_index_main' %}" class="brand-link">
+    <span class="brand-text font-weight-light">Hostel Management</span>
+  </a>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <!-- User Panel -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+      <div class="image">
+      </div>
+      <div class="info">
+        <a href="#" class="d-block">
+          {{ request.user.username }} ({{ request.user.usertype|capfirst }})
+        </a>
+        <a href="{% url 'logout' %}" class="text-danger small">Logout</a>
+      </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="form-inline mb-2">
+      <div class="input-group" data-widget="sidebar-search">
+        <input class="form-control form-control-sidebar" type="search" placeholder="Search..." aria-label="Search">
+        <div class="input-group-append">
+          <button class="btn btn-sidebar">
+            <i class="fas fa-search fa-fw"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_index_main' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_index_main' %}active{% endif %}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>Dashboard <span class="right badge badge-info">DB</span></p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_attendance' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_attendance' %}active{% endif %}">
+            <i class="nav-icon fas fa-user-check"></i>
+            <p>Attendance <span class="right badge badge-success">SD</span></p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_request_queue' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_request_queue' %}active{% endif %}">
+            <i class="nav-icon fas fa-tasks"></i>
+            <p>Request Queue <span class="right badge badge-warning">RQ</span></p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'core:admin_request_history' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_request_history' %}active{% endif %}">
+            <i class="nav-icon fas fa-history"></i>
+            <p>Request History <span class="right badge badge-secondary">RH</span></p>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'logout' %}" class="nav-link">
+            <i class="nav-icon fas fa-sign-out-alt text-danger"></i>
+            <p class="text-danger">Logout</p>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+
+  </div>
+  <!-- /.sidebar -->
+
+</aside>

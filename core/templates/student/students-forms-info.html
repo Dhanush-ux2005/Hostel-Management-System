@@ -1,0 +1,230 @@
+{% extends "layouts/studentbase.html" %}
+{% load static %}
+{% if profile %}
+  <h3>Your saved profile:</h3>
+  <p><strong>Name:</strong> {{ profile.name }}</p>
+  <p><strong>Email:</strong> {{ profile.email }}</p>
+  <p><strong>Roll Number:</strong> {{ profile.roll_number }}</p>
+  <p><strong>Contact Number:</strong> {{ profile.contact_number }}</p>
+  <p><strong>Department:</strong> {{ profile.department }}</p>
+  {% if profile.profile_picture %}
+    <p><strong>Profile Picture:</strong><br>
+      <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" style="max-width: 200px; max-height: 200px;">
+    </p>
+  {% endif %}
+  <hr>
+  <h3>Update your information:</h3>
+{% else %}
+  <h3>Please fill your profile info:</h3>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/adminlte.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/mine.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+  <form method="POST" action="{% url 'core:student_forms_info' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Student Detail Form</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{% url 'core:student_index' %}">Home</a></li>
+              <li class="breadcrumb-item active">Student Detail Form</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+
+          <!-- Name Details -->
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header"><h3 class="card-title">Name Details</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  {{ form.firstname.label_tag }} {{ form.firstname }} {{ form.firstname.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.middlename.label_tag }} {{ form.middlename }} {{ form.middlename.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.lastname.label_tag }} {{ form.lastname }} {{ form.lastname.errors }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Details -->
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header"><h3 class="card-title">Personal Details</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  {{ form.gender.label_tag }} {{ form.gender }} {{ form.gender.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.dob.label_tag }} {{ form.dob }} {{ form.dob.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.blood_group.label_tag }} {{ form.blood_group }} {{ form.blood_group.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.marital_status.label_tag }} {{ form.marital_status }} {{ form.marital_status.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.father_name.label_tag }} {{ form.father_name }} {{ form.father_name.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.mother_name.label_tag }} {{ form.mother_name }} {{ form.mother_name.errors }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row">
+
+          <!-- Identity Details -->
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header"><h3 class="card-title">Identity Details</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="photo1">Upload Photo</label>
+                  <input type="file" name="photo1" class="form-control-file" id="photo1">
+                </div>
+                <div class="form-group">
+                  {{ form.adhar_no.label_tag }} {{ form.adhar_no }} {{ form.adhar_no.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.language.label_tag }} {{ form.language }} {{ form.language.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.full_address.label_tag }} {{ form.full_address }} {{ form.full_address.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.city.label_tag }} {{ form.city }} {{ form.city.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.state.label_tag }} {{ form.state }} {{ form.state.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.nation.label_tag }} {{ form.nation }} {{ form.nation.errors }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header"><h3 class="card-title">Contact Details</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  {{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.mobile.label_tag }} {{ form.mobile }} {{ form.mobile.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.parent1_email.label_tag }} {{ form.parent1_email }} {{ form.parent1_email.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.parent1_mobile.label_tag }} {{ form.parent1_mobile }} {{ form.parent1_mobile.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.parent2_email.label_tag }} {{ form.parent2_email }} {{ form.parent2_email.errors }}
+                </div>
+                <div class="form-group">
+                  {{ form.parent2_mobile.label_tag }} {{ form.parent2_mobile }} {{ form.parent2_mobile.errors }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Academic & Hostel Details -->
+<div class="col-md-6">
+  <div class="card card-success">
+    <div class="card-header"><h3 class="card-title">Academic & Hostel Details</h3></div>
+    <div class="card-body">
+      
+      <div class="form-group">
+        {{ form.department.label_tag }} {{ form.department }} {{ form.department.errors }}
+      </div>
+
+      <div class="form-group">
+        {{ form.year.label_tag }} {{ form.year }} {{ form.year.errors }}
+      </div>
+
+      <div class="form-group">
+        {{ form.roll_number.label_tag }} {{ form.roll_number }} {{ form.roll_number.errors }}
+      </div>
+
+      <div class="form-group">
+        {{ form.college_name.label_tag }} {{ form.college_name }} {{ form.college_name.errors }}
+      </div>
+
+      <div class="form-group">
+        {{ form.hostel_name.label_tag }} {{ form.hostel_name }} {{ form.hostel_name.errors }}
+      </div>
+
+      <div class="form-group">
+        {{ form.room_number.label_tag }} {{ form.room_number }} {{ form.room_number.errors }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header"><h3 class="card-title">Submit</h3></div>
+              <div class="card-body">
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </form>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+  <script src="{% static 'assets/plugins/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'assets/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/plugins/bs-custom-file-input/bs-custom-file-input.min.js' %}"></script>
+  <script src="{% static 'assets/js/adminlte.min.js' %}"></script>
+  <script>
+    $(function () {
+      bsCustomFileInput.init();
+    });
+  </script>
+{% endblock %}

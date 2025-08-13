@@ -1,0 +1,69 @@
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Hostel Details</h2>
+    <table class="hostel-table">
+  <thead>
+    <tr>
+      <th>Hostel</th>
+      <th>Room No</th>
+      <th>Type</th>
+      <th>Name</th>
+      <th>Roll No</th>
+      <th>Contact</th>
+      <th>WiFi</th>
+      <th>Laundry</th>
+      <th>AC</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for hostel in hostels %}
+    <tr>
+      <td>{{ hostel.hostel_name }}</td>
+      <td>{{ hostel.room_number }}</td>
+      <td>{{ hostel.room_type }}</td>
+      <td>{{ hostel.student_name }}</td>
+      <td>{{ hostel.roll_number }}</td>
+      <td>{{ hostel.contact_number }}</td>
+      <td>{% if hostel.wifi %}✔️{% else %}❌{% endif %}</td>
+      <td>{% if hostel.laundry %}✔️{% else %}❌{% endif %}</td>
+      <td>{% if hostel.ac %}✔️{% else %}❌{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+<style>
+
+.hostel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.hostel-table th, .hostel-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.hostel-table th {
+    background-color: #007bff;
+    color: white;
+}
+
+.hostel-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.hostel-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+
+</style>
+
+{% endblock %}

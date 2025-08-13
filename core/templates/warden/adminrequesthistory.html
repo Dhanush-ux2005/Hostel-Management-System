@@ -1,0 +1,103 @@
+{% extends "layouts/wardenbase.html" %}
+{% load static %}
+{% block title %}Request History{% endblock %}
+{% block body_class %}sidebar-mini{% endblock %}
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/adminlte.min.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+  <!-- Header -->
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1 class="m-0">Request History</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="{% url 'core:admin_index_main' %}">Home</a></li>
+            <li class="breadcrumb-item active">Request History</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+      <!-- Request Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Leave Requests</h3>
+        </div>
+        <div class="card-body table-responsive p-0" style="max-height: 500px;">
+          {% if leave_requests %}
+          <table class="table table-hover text-nowrap">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Submitted At</th>
+              </tr>
+            </thead>
+            <tbody id="request-table-body">
+              {% for leave in leave_requests %}
+              <tr>
+                <td>{{ leave.user.username }}</td>
+                <td>{{ leave.from_date }}</td>
+                <td>{{ leave.to_date }}</td>
+                <td>{{ leave.reason }}</td>
+                <td>
+                  <span class="badge 
+                    {% if leave.status == 'accepted' %} badge-success
+                    {% elif leave.status == 'pending' %} badge-warning
+                    {% else %} badge-danger
+                    {% endif %}">
+                    {{ leave.status|title }}
+                  </span>
+                </td>
+                <td>{{ leave.submitted_at|date:"Y-m-d H:i" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="p-3 text-center">No leave requests found.</div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+  document.getElementById("filter-btn").addEventListener("click", function () {
+    const query = document.getElementById("search-query").value.toLowerCase();
+    const rows = document.querySelectorAll("#request-table-body tr");
+
+    rows.forEach(row => {
+      const student = row.children[0].innerText.toLowerCase();
+      row.style.display = student.includes(query) ? "" : "none";
+    });
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    document.getElementById("search-query").value = "";
+    document.querySelectorAll("#request-table-body tr").forEach(row => {
+      row.style.display = "";
+    });
+  });
+</script>
+{% endblock scripts %}

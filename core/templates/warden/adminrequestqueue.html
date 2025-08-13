@@ -1,0 +1,153 @@
+{% extends "layouts/wardenbase.html" %}
+{% load static %}
+{% block title %}Request Queue{% endblock %}
+{% block body_class %}sidebar-mini{% endblock %}
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/adminlte.min.css' %}">
+  <style>
+    .search-box { position: relative; }
+    .search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #aaa; }
+    .search-box input { padding-left: 30px; }
+    .badge-warning { background-color: #f0ad4e; }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+  <div class="content-header">
+    <div class="container-fluid">
+      <h1 class="m-0">Request Queue</h1>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="container-fluid">
+
+      <!-- Filters -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Filter Requests</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3 search-box">
+              <label>Search Username</label>
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-query" class="form-control" value="{{ query }}">
+            </div>
+            <div class="col-md-2">
+              <label>Status</label>
+              <select id="status-filter" class="form-control">
+                <option value="">All</option>
+                <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="accepted" {% if status_filter == 'accepted' %}selected{% endif %}>Accepted</option>
+                <option value="rejected" {% if status_filter == 'rejected' %}selected{% endif %}>Rejected</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label>From Date</label>
+              <input type="date" id="from-date" class="form-control" value="{{ from_date }}">
+            </div>
+            <div class="col-md-2">
+              <label>To Date</label>
+              <input type="date" id="to-date" class="form-control" value="{{ to_date }}">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button id="filter-btn" class="btn btn-primary mr-2">Apply Filters</button>
+              <button id="reset-btn" class="btn btn-outline-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave Table -->
+      <div class="card mt-3">
+        <div class="card-header">
+          <h3 class="card-title">Leave Requests</h3>
+        </div>
+<div class="card-body table-responsive p-0">
+  <table class="table table-bordered table-hover text-nowrap">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Leave Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Hour Wise</th>
+        <th>Half Day</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Actions</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for leave in leaves %}
+        <tr>
+          <td>{{ leave.user.username }}</td>
+          <td>{{ leave.leave_type }}</td>
+          <td>{{ leave.from_date }}</td>
+          <td>{{ leave.to_date }}</td>
+          <td>{{ leave.hour_wise|yesno:"Yes,No" }}</td>
+          <td>{{ leave.half_day|yesno:"Yes,No" }}</td>
+          <td>{{ leave.leave_reason }}</td>
+          <td>
+            <span class="badge 
+              {% if leave.status == 'accepted' %}badge-success
+              {% elif leave.status == 'rejected' %}badge-danger
+              {% else %}badge-warning{% endif %}">
+              {{ leave.status|capfirst }}
+            </span>
+          </td>
+          <td>{{ leave.submitted_at|date:"Y-m-d H:i" }}</td>
+          <td>
+            {% if leave.status == 'pending' %}
+              <a href="{% url 'core:update_leave_status' leave.id 'accept' %}" class="btn btn-success btn-sm">Accept</a>
+              <a href="{% url 'core:update_leave_status' leave.id 'reject' %}" class="btn btn-danger btn-sm">Reject</a>
+            {% else %}
+              <span class="text-muted">No action</span>
+            {% endif %}
+          </td>
+          <td>{{ leave.user.studentprofile.email }}</td>
+          <td>{{ leave.user.studentprofile.mobile }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="12" class="text-center">No leave requests found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Filter Script -->
+<script>
+  document.getElementById("filter-btn").addEventListener("click", function () {
+    const query = document.getElementById("search-query").value;
+    const status = document.getElementById("status-filter").value;
+    const fromDate = document.getElementById("from-date").value;
+    const toDate = document.getElementById("to-date").value;
+
+    const params = new URLSearchParams();
+    if (query) params.append("query", query);
+    if (status) params.append("status", status);
+    if (fromDate) params.append("from_date", fromDate);
+    if (toDate) params.append("to_date", toDate);
+
+    window.location.href = `?${params.toString()}`;
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    window.location.href = window.location.pathname;
+  });
+</script>
+{% endblock %}

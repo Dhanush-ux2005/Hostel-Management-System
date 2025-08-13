@@ -1,0 +1,143 @@
+
+{% load static %}
+{% block content %}
+<div class="content-wrapper pt-4">
+  <section class="content">
+    <div class="container-fluid">
+      <h3 class="mb-4">My Leave Requests</h3>
+
+      {% if leave_requests %}
+      <div class="card">
+        <div class="card-body p-0">
+          <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+              <tr>
+                <th>Submitted</th>
+                <th>Type</th>
+                <th>Hour-wise</th>
+                <th>Half-day</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for request in leave_requests %}
+              <tr>
+                <td>{{ request.submitted_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ request.leave_type }}</td>
+                <td>{{ request.hour_wise|yesno:"Yes,No" }}</td>
+                <td>{{ request.half_day|yesno:"Yes,No" }}</td>
+                <td>{{ request.from_date }}</td>
+                <td>{{ request.to_date }}</td>
+                <td>{{ request.leave_reason }}</td>
+                <td>
+                  {% if request.status == 'accepted' %}
+                    <span class="badge badge-success">Accepted</span>
+                  {% elif request.status == 'rejected' %}
+                    <span class="badge badge-danger">Rejected</span>
+                  {% else %}
+                    <span class="badge badge-warning">Pending</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% else %}
+      <div class="alert alert-info">You have not submitted any leave requests yet.</div>
+      {% endif %}
+
+    </div>
+  </section>
+</div>
+
+<style>
+/* Container and heading styling */
+.container-fluid {
+padding: 20px;
+}
+
+h3 {
+font-weight: 600;
+margin-bottom: 20px;
+color: #343a40;
+}
+
+/* Table styling */
+table.table {
+border-collapse: collapse;
+width: 100%;
+margin-bottom: 0;
+background-color: #fff;
+}
+
+table.table thead {
+background-color: #007bff;
+color: #fff;
+}
+
+table.table th,
+table.table td {
+text-align: center;
+vertical-align: middle;
+padding: 12px;
+border: 1px solid #dee2e6;
+font-size: 15px;
+}
+
+table.table tbody tr:nth-child(even) {
+background-color: #f2f2f2;
+}
+
+table.table tbody tr:hover {
+background-color: #e9f5ff;
+}
+
+/* Badge styling */
+.badge {
+font-size: 13px;
+padding: 5px 10px;
+border-radius: 20px;
+}
+
+.badge-success {
+background-color: #28a745;
+}
+
+.badge-danger {
+background-color: #dc3545;
+}
+
+.badge-warning {
+background-color: #ffc107;
+color: #212529;
+}
+
+/* Alert styling */
+.alert-info {
+background-color: #d1ecf1;
+color: #0c5460;
+padding: 15px;
+border-radius: 5px;
+font-weight: 500;
+}
+
+/* Responsive card */
+.card {
+border-radius: 10px;
+box-shadow: 0 0 15px rgba(0,0,0,0.05);
+overflow: hidden;
+}
+
+/* Responsive table scroll */
+@media screen and (max-width: 768px) {
+.table-responsive {
+overflow-x: auto;
+}
+}
+</style>
+{% endblock %}
